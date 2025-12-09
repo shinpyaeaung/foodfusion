@@ -15,7 +15,9 @@ FoodFusion is a PHP/MySQL learning project that demonstrates user registration, 
    ```bash
    php -S localhost:8000 -t public
    ```
-4. Visit `http://localhost:8000` to explore the site.
+4. Visit `http://localhost:8000` to explore the site. If you are using XAMPP and the
+   project lives in a subdirectory (for example, `http://localhost/foodfusion/public`),
+   the `base_url` helper will keep CSS/JS links working automatically.
 
 ## Features
 - User registration with password hashing

@@ -15,6 +15,12 @@ if (session_status() === PHP_SESSION_NONE) {
 // Application helpers
 function base_url(string $path = ''): string
 {
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+    $base = rtrim($scriptDir, '/');
     $path = ltrim($path, '/');
-    return '/' . $path;
+
+    // Handle root installs ("/"), subdirectories ("/foodfusion/public"), and the CLI where SCRIPT_NAME may be empty
+    $base = $base === '' ? '/' : $base;
+
+    return rtrim($base, '/') . ($path ? '/' . $path : '');
 }
